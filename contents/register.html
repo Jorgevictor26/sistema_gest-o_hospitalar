@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Centro Médico • Registar Consulta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/registerStyle.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body data-page="register">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon"><i class="fas fa-clinic-medical"></i></span>
+            <div>
+                <h1>Centro Médico</h1>
+                <p>Cadastro de nova consulta</p>
+            </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Menu principal">
+            <a href="index.html" class="nav-link" data-page="dashboard">Dashboard</a>
+            <a href="register.html" class="nav-link" data-page="register">Registar</a>
+            <a href="list.html" class="nav-link" data-page="list">Listagem</a>
+            <a href="report.html" class="nav-link" data-page="report">Relatório</a>
+        </nav>
+    </header>
+
+    <main class="page container">
+        <section class="section-header">
+            <div>
+                <span class="eyebrow">Novo registro</span>
+                <h2>Registar consulta</h2>
+                <p>Cadastre consultas com validação e visualize status instantâneo.</p>
+            </div>
+        </section>
+
+        <section class="panel-card">
+            <form id="consultationForm" class="form-grid">
+                <!-- Campo do Médico (Novo) -->
+                <div class="form-group full-width">
+                    <label for="doctorName">Médico Responsável</label>
+                    <input type="text" id="doctorName" name="doctorName" placeholder="Nome do médico" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="patientName">Nome do paciente</label>
+                    <input type="text" id="patientName" name="patientName" placeholder="João da Silva" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="patientContact">Contacto</label>
+                    <input type="tel" id="patientContact" name="patientContact" placeholder="9xx xxx xxx" required />
+                </div>
+
+                <!-- Seção: Procedimentos & Valores -->
+                <div class="procedures-section full-width">
+                    <div class="section-title-sm">Procedimentos & Valores</div>
+
+                    <div id="proceduresList">
+                        <!-- Linha de exemplo (como na foto) -->
+                        <div class="procedure-row">
+                            <input type="text" placeholder="Nome do procedimento" class="input-name">
+                            <div class="input-with-unit">
+                                <input type="number" placeholder="0" class="input-val">
+                                <span class="unit">Kz</span>
+                            </div>
+                            <button type="button" class="btn-remove-item">×</button>
+                        </div>
+                    </div>
+
+                    <button type="button" id="addProcedure" class="btn-add-inline">
+                        + Adicionar procedimento
+                    </button>
+
+                    <!-- Rodapé do cálculo (Estilo da Foto) -->
+                    <div class="calculation-footer">
+                        <div class="calc-line">
+                            <span>Total dos procedimentos</span>
+                            <span class="total-bold">0,00 Kz</span>
+                        </div>
+
+                        <div class="calc-line row-input">
+                            <span>Valor pago pelo paciente</span>
+                            <div class="input-with-unit small-input">
+                                <input type="number" value="0">
+                                <span class="unit">Kz</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Os valores totais agora são calculados automaticamente -->
+                <div class="summary-box full-width">
+                    <div>
+                        <span>Total</span>
+                        <strong id="totalValueText">R$ 0,00</strong>
+                    </div>
+                    <div>
+                        <span>Valor em falta</span>
+                        <strong id="missingValue">R$ 0,00</strong>
+                    </div>
+                    <div>
+                        <span>Status</span>
+                        <strong id="currentStatus" class="status-badge status-pending">Pendente</strong>
+                    </div>
+                </div>
+
+                <div class="form-actions full-width">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Registar</button>
+                    <button type="button" id="resetForm" class="btn btn-secondary"><i class="fas fa-eraser"></i>
+                        Limpar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/register.js"></script>
+</body>
+
+</html>

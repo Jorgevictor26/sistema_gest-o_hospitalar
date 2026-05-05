@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro Médico • Listagem de Consultas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/listStyle.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body data-page="list">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon"><i class="fas fa-clinic-medical"></i></span>
+      <div>
+        <h1>Centro Médico</h1>
+        <p>Listagem de consultas</p>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Menu principal">
+      <a href="index.html" class="nav-link" data-page="dashboard">Dashboard</a>
+      <a href="register.html" class="nav-link" data-page="register">Registar</a>
+      <a href="list.html" class="nav-link" data-page="list">Listagem</a>
+      <a href="report.html" class="nav-link" data-page="report">Relatório</a>
+    </nav>
+  </header>
+
+  <main class="page container">
+    <section class="section-header">
+      <div>
+        <span class="eyebrow">Consultas</span>
+        <h2>Registo completo</h2>
+        <p>Filtre por data, gere faturas e elimine consultas com segurança.</p>
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="list-toolbar">
+        <div class="filter-group">
+          <label for="filterDate">Filtrar por data</label>
+          <input type="date" id="filterDate" />
+        </div>
+        <button id="clearFilter" class="btn btn-secondary">
+          <i class="fas fa-times-circle"></i> Limpar filtro
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Data</th>
+              <th>Total</th>
+              <th>Pago</th>
+              <th>Em falta</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="consultationList">
+            <tr>
+              <td colspan="7" class="empty-state">Nenhuma consulta registrada.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="confirmModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Confirmar eliminação</h3>
+        <p>Tem certeza que deseja eliminar esta consulta?</p>
+        <div class="modal-actions">
+          <button id="cancelDelete" class="btn btn-secondary">Cancelar</button>
+          <button id="confirmDelete" class="btn btn-danger">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/supabase.js"></script>
+  <script src="../js/list.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro Médico • Relatório Diário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/reportStyle.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="report">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon"><i class="fas fa-clinic-medical"></i></span>
+      <div>
+        <h1>Centro Médico</h1>
+        <p>Relatório diário</p>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Menu principal">
+      <a href="index.html" class="nav-link" data-page="dashboard">Dashboard</a>
+      <a href="register.html" class="nav-link" data-page="register">Registar</a>
+      <a href="list.html" class="nav-link" data-page="list">Listagem</a>
+      <a href="report.html" class="nav-link" data-page="report">Relatório</a>
+    </nav>
+  </header>
+
+  <main class="page container">
+    <section class="section-header">
+      <div>
+        <span class="eyebrow">Relatório</span>
+        <h2>Resumo financeiro diário</h2>
+        <p>Baixe os dados de faturamento, recebimentos e dívidas em um só clique.</p>
+      </div>
+    </section>
+
+    <section class="cards-grid">
+      <article class="report-card">
+        <span>Total de consultas</span>
+        <strong id="reportTotalConsultations">0</strong>
+      </article>
+      <article class="report-card">
+        <span>Total faturado</span>
+        <strong id="reportBilled">R$ 0,00</strong>
+      </article>
+      <article class="report-card">
+        <span>Total recebido</span>
+        <strong id="reportReceived">R$ 0,00</strong>
+      </article>
+      <article class="report-card">
+        <span>Total em dívida</span>
+        <strong id="reportDebt">R$ 0,00</strong>
+      </article>
+    </section>
+
+    <section class="panel-card report-panel">
+      <div class="report-actions">
+        <button id="downloadReport" class="btn btn-primary">
+          <i class="fas fa-download"></i> Baixar Relatório
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/supabase.js"></script>
+  <script src="../js/report.js"></script>
+</body>
+</html>
